@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { contacts, navigation } from '../config/contacts';
+import { company } from '../config/company';
 import { MessengerLinks } from './MessengerLinks';
 import { Brand } from './Brand';
 import styles from './SiteLayout.module.css';
@@ -41,7 +42,12 @@ export function SiteFooter() {
         </div>
       </div>
       <div className={styles.legal}>
-        <span>© {contacts.brand}</span>
+        <span>
+          © 2026 {contacts.brand}. {company.legalForm} {company.fullName}. УНП{' '}
+          {company.taxId}
+        </span>
+        <Link to="/privacy/">Персональные данные</Link>
+        <Link to="/cookies/">Cookie и хранение данных</Link>
         {(import.meta.env.DEV ||
           import.meta.env.VITE_LOCAL_PROTOTYPE === 'true') && (
           <span>Локальный просмотр · отправка заявок не подключена</span>

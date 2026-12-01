@@ -1,5 +1,6 @@
 ﻿import styles from './Brand.module.css';
 import { contacts } from '../config/contacts';
+import { company } from '../config/company';
 import mark from '../assets/brand/aquatechpro-mark-48.webp';
 import markLarge from '../assets/brand/aquatechpro-mark-96.webp';
 
@@ -21,7 +22,12 @@ export function Brand({ compact = false }: { compact?: boolean }) {
         aria-hidden="true"
         decoding="async"
       />
-      <span className={styles.wordmark} aria-hidden="true" />
+      <span className={styles.wordmark} aria-hidden="true">
+        <span className={styles.name}>
+          Аква<span>Према</span>
+        </span>
+        <span className={styles.descriptor}>{company.brandDescriptor}</span>
+      </span>
     </span>
   );
 }

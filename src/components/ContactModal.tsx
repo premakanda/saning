@@ -1,21 +1,44 @@
-import { useRef, useState } from 'react';
-import { ContactForm } from './ContactForm';
+import { useEffect, useRef, useState } from 'react';
+import type { ChatDraft } from '../lib/chatAdapter';
+import { ContactForm, contactFormTitle } from './ContactForm';
 import { Icon } from './Icon';
 import styles from './ContactModal.module.css';
 
 export function ContactModal() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [version, setVersion] = useState(0);
+  const [chatDraft, setChatDraft] = useState<ChatDraft>();
+  useEffect(() => {
+    const regular = () => setChatDraft(undefined);
+    const fromChat = (event: Event) => {
+      if (!(event instanceof CustomEvent)) return;
+      const value: unknown = event.detail;
+      if (
+        value &&
+        typeof value === 'object' &&
+        'id' in value &&
+        'description' in value &&
+        typeof value.id === 'string' &&
+        typeof value.description === 'string'
+      ) {
+        setChatDraft({ id: value.id, description: value.description });
+      }
+    };
+    window.addEventListener('aquaprema-contact', regular);
+    window.addEventListener('aquaprema-chat-lead', fromChat);
+    return () => {
+      window.removeEventListener('aquaprema-contact', regular);
+      window.removeEventListener('aquaprema-chat-lead', fromChat);
+    };
+  }, []);
   return (
     <dialog
       id="contact-modal"
       ref={dialog}
       aria-labelledby="modal-title"
       className={styles.dialog}
-      onClose={() => setVersion((value) => value + 1)}
     >
       <div className={styles.heading}>
-        <h2 id="modal-title">Свяжитесь с нами</h2>
+        <h2 id="modal-title">{contactFormTitle}</h2>
         <button
           type="button"
           aria-label="Закрыть форму"
@@ -25,7 +48,11 @@ export function ContactModal() {
           <Icon name="close" />
         </button>
       </div>
-      <ContactForm key={version} />
+      <ContactForm
+        key={chatDraft?.id ?? 'regular'}
+        labelledBy="modal-title"
+        chatDraft={chatDraft}
+      />
     </dialog>
   );
 }

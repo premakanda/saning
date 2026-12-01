@@ -1,8 +1,8 @@
 import styles from './MessengerLinks.module.css';
+import { contacts } from '../config/contacts';
 
 export function MessengerLinks({
   includeInstagram = false,
-  compact = false,
 }: {
   includeInstagram?: boolean;
   compact?: boolean;
@@ -11,25 +11,35 @@ export function MessengerLinks({
     ? ['Telegram', 'Viber', 'WhatsApp', 'Instagram']
     : ['Telegram', 'Viber', 'WhatsApp'];
   return (
-    <div
-      className={styles.group}
-      aria-label="Мессенджеры: ссылки пока не предоставлены"
-    >
-      {channels.map((name) => (
-        <span
-          key={name}
-          className={styles.pending}
-          role="img"
-          aria-label={`${name}: ссылка пока не предоставлена`}
-          title={`${name}: ссылка пока не предоставлена`}
-        >
+    <div className={styles.group} aria-label="Мессенджеры">
+      {channels.map((name) =>
+        name === 'Telegram' || name === 'Viber' ? (
+          <a
+            key={name}
+            className={styles.pending}
+            href={name === 'Telegram' ? contacts.telegram : contacts.viber}
+            aria-label={`Написать в ${name}`}
+          >
+            <span
+              aria-hidden="true"
+              className={`${styles.icon} ${styles[name.toLowerCase()]}`}
+            />
+          </a>
+        ) : (
           <span
-            aria-hidden="true"
-            className={`${styles.icon} ${styles[name.toLowerCase()]}`}
-          />
-        </span>
-      ))}
-      {!compact && <span className={styles.hint}>Ссылки уточняются</span>}
+            key={name}
+            className={styles.pending}
+            role="img"
+            aria-label={`${name}: ссылка пока не предоставлена`}
+            title={`${name}: ссылка пока не предоставлена`}
+          >
+            <span
+              aria-hidden="true"
+              className={`${styles.icon} ${styles[name.toLowerCase()]}`}
+            />
+          </span>
+        ),
+      )}
     </div>
   );
 }

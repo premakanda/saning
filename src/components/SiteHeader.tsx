@@ -2,7 +2,8 @@ import { Link } from 'react-router';
 import { contacts, navigation } from '../config/contacts';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileMenu } from './MobileMenu';
-import { MessengerLinks } from './MessengerLinks';
+import { Icon } from './Icon';
+import { openContactModal } from '../lib/openContactModal';
 import { Brand } from './Brand';
 import styles from './SiteLayout.module.css';
 
@@ -25,12 +26,20 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className={styles.actions}>
+          <button
+            className={styles.headerCta}
+            type="button"
+            onClick={openContactModal}
+          >
+            Оставить заявку
+          </button>
           <a
             className={styles.phone}
             href={contacts.phone.href}
             aria-label={`Позвонить ${contacts.brand}: ${contacts.phone.carrier} ${contacts.phone.label}`}
           >
-            <span>
+            <Icon name="phone" />
+            <span className={styles.headerPhoneNumber}>
               <span className={styles.phoneCarrier}>
                 {contacts.phone.carrier}{' '}
               </span>
@@ -38,7 +47,20 @@ export function SiteHeader() {
             </span>
           </a>
           <div className={styles.desktopMessengers}>
-            <MessengerLinks compact />
+            <a
+              className={styles.headerTelegram}
+              href={contacts.telegram}
+              aria-label="Написать в Telegram"
+            >
+              <Icon name="telegram" />
+            </a>
+            <a
+              className={styles.headerTelegram}
+              href={contacts.viber}
+              aria-label="Написать в Viber"
+            >
+              <Icon name="viber" />
+            </a>
           </div>
           <ThemeToggle compact />
           <MobileMenu />

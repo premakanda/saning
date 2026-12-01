@@ -11,6 +11,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Illustration } from '../components/Illustration';
 import { Icon } from '../components/Icon';
 import { contacts } from '../config/contacts';
+import { openAssistant } from '../lib/openAssistant';
 import { services } from '../content/services';
 import { readPublishedArticles, articleSummary } from '../lib/articles.server';
 import { formatArticleDate } from '../lib/formatArticleDate';
@@ -185,6 +186,11 @@ export default function ArticlePage() {
       <Link className={styles.back} to="/articles/">
         Все статьи <Icon name="arrow-up-right" />
       </Link>
+      <p>
+        <button className={layout.call} type="button" onClick={openAssistant}>
+          Получить консультацию <Icon name="message" />
+        </button>
+      </p>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}

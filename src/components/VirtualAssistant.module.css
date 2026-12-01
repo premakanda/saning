@@ -1,0 +1,321 @@
+.widget {
+  --chat-blue: #087ab5;
+  --chat-on-blue: #fff;
+  position: fixed;
+  z-index: 30;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+:global(body:has(dialog[open])) .widget {
+  visibility: hidden;
+}
+.launcher {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--chat-blue);
+  color: var(--chat-on-blue);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgb(0 30 60 / 24%);
+}
+.launcher > span:last-child {
+  position: absolute;
+  right: 4.25rem;
+  width: max-content;
+  max-width: calc(100vw - 6.5rem);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 4px 16px rgb(0 30 60 / 15%);
+  font:
+    650 0.75rem/1.45 'Manrope',
+    sans-serif;
+}
+.launcher[aria-expanded='true'] > span:last-child {
+  display: none;
+}
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: 4.25rem;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 1.5rem));
+  height: min(560px, calc(100dvh - 6rem));
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 12px 48px rgb(0 20 45 / 28%);
+  overflow: hidden;
+}
+.panel[hidden] {
+  display: none;
+}
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 0.65rem 0.85rem 1rem;
+  background: var(--chat-blue);
+  color: var(--chat-on-blue);
+}
+.logo {
+  flex: none;
+  object-fit: contain;
+  margin-right: 0.25rem;
+}
+.header > div {
+  flex: 1;
+  min-width: 0;
+}
+.header h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.header p {
+  margin: 0.15rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+.header button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.header button:hover {
+  background: rgb(255 255 255 / 14%);
+}
+.header button > span {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.header button > .minimize {
+  height: 2px;
+  width: 0.8rem;
+  background: currentColor;
+}
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  padding: 1rem 0.85rem;
+  background: var(--color-background);
+}
+.assistantRow,
+.userRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.userRow {
+  justify-content: flex-end;
+  padding-left: 2rem;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.avatar img {
+  width: 1.25rem;
+  height: auto;
+}
+.assistant,
+.user {
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.9rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+.assistant {
+  border-bottom-left-radius: 0.25rem;
+  background: var(--color-surface);
+}
+.user {
+  border-bottom-right-radius: 0.25rem;
+  background: var(--chat-blue);
+  color: var(--chat-on-blue);
+}
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  margin-left: 2.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+}
+.typing span {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-muted);
+  animation: typing 1.2s ease-in-out infinite;
+}
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  50% {
+    opacity: 0.4;
+    transform: translateY(-3px);
+  }
+}
+.notice {
+  flex: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+.notice:empty {
+  display: none;
+}
+.composer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0.85rem 0.4rem;
+  padding: 0.25rem 0.35rem 0.25rem 0.75rem;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+}
+.composer:focus-within {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.composer textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-height: 6rem;
+  padding: 0.45rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  resize: none;
+}
+.composer textarea:focus-visible {
+  outline: none;
+}
+.composer textarea::placeholder {
+  color: var(--color-muted);
+}
+.composer button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.65rem;
+  background: var(--chat-blue);
+  color: var(--chat-on-blue);
+  cursor: pointer;
+}
+.composer button > span {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.composer button:disabled,
+.request:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.actions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+  padding: 0 0.85rem;
+}
+.request {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.panel > .request {
+  flex: none;
+}
+.request:enabled:hover {
+  background: var(--color-hover);
+}
+.privacy {
+  flex: none;
+  margin: 0;
+  padding: 0.45rem 0.75rem 0.7rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.65rem;
+  line-height: 1.5;
+}
+.privacy a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 40rem) {
+  .widget {
+    right: max(1.5rem, env(safe-area-inset-right));
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing span {
+    animation: none;
+  }
+}

@@ -25,7 +25,7 @@
   margin: 0;
 }
 .card {
-  height: 100%;
+  flex: 1;
   color: var(--color-text);
   text-decoration: none;
   min-width: 0;
@@ -43,6 +43,12 @@
     var(--panel-shadow),
     0 12px 0 -8px var(--color-panel-shadow),
     inset 1px 0 0 var(--color-panel-edge);
+}
+.grid > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
 }
 .card > span:first-child {
   color: var(--color-accent);

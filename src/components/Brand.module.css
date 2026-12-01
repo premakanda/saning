@@ -1,4 +1,4 @@
-﻿.brand {
+.brand {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -12,41 +12,33 @@
   flex: none;
 }
 .wordmark {
-  display: inline-block;
-  position: relative;
-  width: 10rem;
-  aspect-ratio: 320 / 47;
+  display: inline-grid;
   flex: none;
-  background-image: url('../assets/brand/aquatechpro-wordmark-320.webp');
-  background-image: image-set(
-    url('../assets/brand/aquatechpro-wordmark-320.webp') 1x,
-    url('../assets/brand/aquatechpro-wordmark-640.webp') 2x
-  );
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  line-height: 1.15;
 }
-.wordmark::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--color-text);
-  mask-image: url('../assets/brand/aquatechpro-wordmark-320.webp');
-  mask-image: image-set(
-    url('../assets/brand/aquatechpro-wordmark-320.webp') 1x,
-    url('../assets/brand/aquatechpro-wordmark-640.webp') 2x
-  );
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  clip-path: inset(0 31.5% 0 0);
+.name {
+  color: var(--color-text);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
-:global([data-theme='light']) .wordmark::after {
-  display: none;
+.name > span {
+  color: #168fd0;
+}
+:global([data-theme='light']) .name {
+  color: #123955;
+}
+.descriptor {
+  margin-top: 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--color-muted);
 }
 .compact .wordmark {
   display: none;
 }
 @media (min-width: 64rem) {
   .compact .wordmark {
-    display: inline-block;
+    display: inline-grid;
   }
 }

@@ -5,7 +5,7 @@ export default defineConfig(({ mode, command }) => ({
     'import.meta.env.VITE_SITE_URL': JSON.stringify(
       process.env.SITE_URL ||
         loadEnv(mode, process.cwd(), 'SITE_').SITE_URL ||
-        'http://localhost:5173',
+        'http://localhost:5174',
     ),
     'import.meta.env.VITE_NOINDEX': JSON.stringify(
       String(
@@ -19,5 +19,5 @@ export default defineConfig(({ mode, command }) => ({
     ),
   },
   plugins: [reactRouter()],
-  server: { host: 'localhost', port: 5173, strictPort: true },
+  server: { host: 'localhost', port: 5174, strictPort: true },
 }));

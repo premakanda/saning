@@ -30,28 +30,6 @@
   align-items: center;
   margin-top: 1.65rem;
 }
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  min-height: 3rem;
-  padding: 0.8rem 1.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: 2rem;
-  font-size: 0.85rem;
-  font-weight: 750;
-  color: var(--color-text);
-  background: var(--color-panel);
-  text-decoration: none;
-}
-.secondary:hover {
-  background: var(--color-panel-hover);
-}
-.secondary > span {
-  width: 1rem;
-  height: 1rem;
-}
 .region {
   display: flex;
   align-items: center;
@@ -73,7 +51,7 @@
 }
 @media (min-width: 64rem) {
   .hero {
-    min-height: calc(100svh - 5.5rem);
+    min-height: calc(min(100svh, var(--height-home-scene)) - 5.5rem);
     padding-top: clamp(4rem, 8vh, 6rem);
     padding-bottom: 3rem;
   }

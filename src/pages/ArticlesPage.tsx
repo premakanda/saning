@@ -6,6 +6,7 @@ import { pageMeta } from '../lib/seo';
 import glow from '../components/CardGlow.module.css';
 import layout from './InnerPage.module.css';
 import styles from './ArticlesPage.module.css';
+import { openAssistant } from '../lib/openAssistant';
 
 export function loader() {
   return readPublishedArticles().map(articleSummary);
@@ -71,6 +72,11 @@ export default function ArticlesPage() {
       ) : (
         <p>Опубликованных статей пока нет.</p>
       )}
+      <p>
+        <button className={layout.call} type="button" onClick={openAssistant}>
+          Получить консультацию <Icon name="message" />
+        </button>
+      </p>
     </main>
   );
 }

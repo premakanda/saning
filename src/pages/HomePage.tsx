@@ -2,10 +2,11 @@
 import styles from './HomePage.module.css';
 import glow from '../components/CardGlow.module.css';
 import { ServicesGrid } from '../components/ServicesGrid';
+import { AboutCompany } from '../components/AboutCompany';
 import { Hero } from '../components/Hero';
 import { ProcessSteps } from '../components/ProcessSteps';
 import { ArticlesPreview } from '../components/ArticlesPreview';
-import { ContactForm } from '../components/ContactForm';
+import { ContactActions } from '../components/ContactActions';
 import { Illustration } from '../components/Illustration';
 import { Icon } from '../components/Icon';
 import { contacts } from '../config/contacts';
@@ -25,53 +26,7 @@ export default function HomePage() {
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <Hero />
       <ServicesGrid />
-      <section
-        id="about"
-        className={styles.section}
-        aria-labelledby="approach-title"
-      >
-        <h2 id="approach-title">
-          Инженерные системы под задачи вашего объекта
-        </h2>
-        <p className={styles.lead}>
-          Каждый дом и квартира отличаются планировкой, расположением
-          оборудования и точками подключения. Поэтому перед монтажом важно
-          продумать схему трубопроводов, доступ к запорной арматуре, размещение
-          коллекторов и возможность дальнейшего обслуживания системы.
-        </p>
-        <ul className={styles.principles}>
-          <li className={glow.card}>
-            <span className={`${glow.icon} ${glow.alwaysLit}`}>
-              <Icon name="pipes" large />
-            </span>
-            <h3>Продуманная компоновка</h3>
-            <p>
-              Размещение оборудования и узлов с учётом доступа для эксплуатации
-              и обслуживания.
-            </p>
-          </li>
-          <li className={glow.card}>
-            <span className={`${glow.icon} ${glow.alwaysLit}`}>
-              <Icon name="wrench" large />
-            </span>
-            <h3>Понятный состав работ</h3>
-            <p>
-              Обсуждаем, какие материалы, подключения и этапы нужны именно на
-              вашем объекте.
-            </p>
-          </li>
-          <li className={glow.card}>
-            <span className={`${glow.icon} ${glow.alwaysLit}`}>
-              <Icon name="check" large />
-            </span>
-            <h3>От монтажа до проверки</h3>
-            <p>
-              Предусматриваем контроль герметичности и работоспособности
-              смонтированных участков.
-            </p>
-          </li>
-        </ul>
-      </section>
+      <AboutCompany />
       <section
         className={`${styles.section} ${styles.detail} ${styles.articleBand} ${glow.card} ${glow.alwaysLit}`}
         aria-labelledby="detail-title"
@@ -126,8 +81,12 @@ export default function HomePage() {
         aria-labelledby="home-contact-title"
       >
         <div className={styles.formPanel}>
-          <h2 id="home-contact-title">Свяжитесь с нами</h2>
-          <ContactForm />
+          <h2 id="home-contact-title">Давайте обсудим вашу задачу</h2>
+          <p>
+            Выберите удобный способ связи. Уточним детали и предложим подходящее
+            решение
+          </p>
+          <ContactActions />
         </div>
       </section>
     </main>

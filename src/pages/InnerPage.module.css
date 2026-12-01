@@ -83,6 +83,15 @@
   font-size: 1.1rem;
   font-weight: 700;
 }
+button.call {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
 .related {
   border-top: 1px solid var(--color-border);
   margin-top: var(--space-section);

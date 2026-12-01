@@ -6,6 +6,8 @@ export default [
   route('services', 'pages/ServicesPage.tsx'),
   route('services/:service', 'pages/ServicePage.tsx'),
   route('contacts', 'pages/ContactsPage.tsx'),
+  route('privacy', 'pages/PrivacyPage.tsx'),
+  route('cookies', 'pages/CookiesPage.tsx'),
   route('articles', 'pages/ArticlesPage.tsx'),
   ...readPublishedArticles().map((article) =>
     route(`articles/${article.slug}`, 'pages/ArticlePage.tsx', {

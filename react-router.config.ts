@@ -10,6 +10,8 @@ export default {
     '/',
     '/404',
     '/contacts',
+    '/privacy',
+    '/cookies',
     '/services',
     '/articles',
     ...readPublishedArticles().map((article) =>

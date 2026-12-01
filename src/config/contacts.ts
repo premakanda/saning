@@ -1,26 +1,32 @@
-﻿export type ContactConfig = {
+import { company } from './company';
+
+export type ContactConfig = {
   brand: string;
   description: string;
   phone: { label: string; href: string; carrier: string };
   email: { label: string; href: string };
+  telegram: string;
+  viber: string;
   region: string;
   hours: readonly string[];
   copyrightStartYear: number;
 };
 
 export const contacts: ContactConfig = {
-  brand: 'AquaTechPRO',
+  brand: company.brandRu,
   description:
     'Монтаж и проектирование систем отопления, водоснабжения и канализации.',
   phone: {
-    label: '+375 29 199-93-01',
-    href: 'tel:+375291999301',
+    label: company.phone,
+    href: company.phoneHref,
     carrier: 'A1',
   },
-  email: { label: '1999301py@gmail.com', href: 'mailto:1999301py@gmail.com' },
+  email: { label: company.email, href: `mailto:${company.email}` },
+  telegram: `https://t.me/+${company.phoneHref.replace(/\D/g, '')}`,
+  viber: `viber://chat?number=%2B${company.phoneHref.replace(/\D/g, '')}`,
   region: 'Работаем по Минску и Минской области.',
-  hours: ['Пн–Пт: 9:00–18:00', 'Сб–Вс: по договорённости'],
-  copyrightStartYear: 2027,
+  hours: company.workHours,
+  copyrightStartYear: 2026,
 };
 
 export const navigation = [

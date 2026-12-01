@@ -6,7 +6,13 @@
   font-size: 0.85rem;
   font-weight: 650;
 }
-.form label span,
+.form > h3 {
+  margin: 0;
+}
+.intro {
+  margin: 0 0 0.35rem;
+  color: var(--color-muted);
+}
 .hint {
   font-weight: 400;
   color: var(--color-muted);
@@ -32,6 +38,26 @@
 }
 .form textarea {
   resize: vertical;
+}
+.phoneField {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding-inline: 0.85rem;
+  border: 1px solid var(--color-input-border, var(--color-border));
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+.phoneField > span {
+  flex: none;
+}
+.phoneField > input {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0;
 }
 .notice {
   padding: 1rem;
@@ -60,11 +86,50 @@
   cursor: pointer;
   box-shadow: 0 8px 24px rgb(0 174 226 / 12%);
 }
-.button:hover {
+.button:enabled:hover {
   filter: brightness(1.1);
+}
+.button:disabled {
+  cursor: default;
+  opacity: 0.65;
 }
 .form > [role='status'] {
   margin: 0;
   color: var(--color-muted);
   font-size: 0.8rem;
+}
+.success {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+}
+.successIcon {
+  color: var(--color-accent);
+}
+.success strong {
+  display: block;
+}
+.success p {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+}
+.successClose {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.successClose:hover {
+  background: var(--color-hover);
 }

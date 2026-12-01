@@ -2,6 +2,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Link } from 'react-router';
 import { Illustration } from '../components/Illustration';
 import { Icon } from '../components/Icon';
+import { openContactModal } from '../lib/openContactModal';
+import layout from '../components/SiteLayout.module.css';
 import { services, servicesIntro } from '../content/services';
 import { media } from '../content/media';
 import { serviceMedia } from '../content/serviceMedia';
@@ -45,6 +47,15 @@ export default function ServicesPage() {
                   <Link className={overview.link} to={service.path}>
                     Подробнее об услуге <Icon name="arrow-up-right" />
                   </Link>
+                  <p>
+                    <button
+                      className={layout.primary}
+                      type="button"
+                      onClick={openContactModal}
+                    >
+                      Оставить заявку
+                    </button>
+                  </p>
                 </div>
                 {image && (
                   <div className={overview.visual}>

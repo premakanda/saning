@@ -9,6 +9,7 @@ import {
 } from 'react-router';
 import '../styles/global.css';
 import { SiteLayout } from '../components/SiteLayout';
+import { VirtualAssistant } from '../components/VirtualAssistant';
 import styles from './RootLayout.module.css';
 import { themeBootstrap } from '../lib/themeBootstrap';
 import manropeFont from '../assets/fonts/manrope.ttf?url';
@@ -52,6 +53,7 @@ export function Layout({ children }: { children: ReactNode }) {
           К содержимому
         </a>
         {isDesignPreview ? children : <SiteLayout>{children}</SiteLayout>}
+        <VirtualAssistant />
         <ScrollRestoration />
         <Scripts />
       </body>

@@ -1,0 +1,22 @@
+.page {
+  width: min(100% - 2 * var(--space-page), 48rem);
+  margin-inline: auto;
+  padding-block: 1.5rem var(--space-section);
+  overflow-wrap: anywhere;
+}
+.page h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+.page h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+.page p {
+  color: var(--color-muted);
+}
+.notice {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}

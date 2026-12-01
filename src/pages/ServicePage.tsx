@@ -6,18 +6,21 @@
 } from 'react-router';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactForm } from '../components/ContactForm';
+import { ContactActions } from '../components/ContactActions';
 import { Illustration } from '../components/Illustration';
 import { contacts } from '../config/contacts';
 import { services } from '../content/services';
 import { media } from '../content/media';
 import { serviceMedia } from '../content/serviceMedia';
+import { readServicePrices } from '../lib/prices.server';
+import { ServicePrices } from '../components/ServicePrices';
 import { absoluteUrl, pageMeta, serializeJsonLd } from '../lib/seo';
 import layout from './InnerPage.module.css';
 import styles from './ServicePage.module.css';
 export function loader({ params }: LoaderFunctionArgs) {
   const service = services.find((item) => item.id === params.service);
   if (!service) throw new Response('Not Found', { status: 404 });
-  return { service };
+  return { service, prices: readServicePrices(service.path) };
 }
 export function meta({ data }: MetaArgs<typeof loader>) {
   if (!data)
@@ -35,7 +38,7 @@ export function meta({ data }: MetaArgs<typeof loader>) {
   );
 }
 export default function ServicePage() {
-  const { service } = useLoaderData<typeof loader>();
+  const { service, prices } = useLoaderData<typeof loader>();
   const illustrations = serviceMedia[service.id];
   const image =
     illustrations?.hero ??
@@ -109,6 +112,7 @@ export default function ServicePage() {
         </div>
         {service.note && <p className={layout.note}>{service.note}</p>}
       </section>
+      <ServicePrices prices={prices} />
       <section
         className={styles.contact}
         aria-labelledby="service-contact-title"
@@ -116,9 +120,7 @@ export default function ServicePage() {
         <div>
           <h2 id="service-contact-title">Свяжитесь с нами</h2>
           <p>{service.cta}</p>
-          <a className={layout.call} href={contacts.phone.href}>
-            {contacts.phone.carrier} {contacts.phone.label}
-          </a>
+          <ContactActions />
           <p>
             <a href={contacts.email.href}>{contacts.email.label}</a>
           </p>

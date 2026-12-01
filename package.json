@@ -14,7 +14,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "react-router typegen && tsc --noEmit",
     "format:check": "prettier . --check",
-    "test": "node --experimental-strip-types --test scripts/validatePhone.test.mjs scripts/finalizeBuild.test.mjs scripts/validateArticles.test.mjs",
+    "test": "node --experimental-strip-types --test scripts/validatePhone.test.mjs scripts/finalizeBuild.test.mjs scripts/validateArticles.test.mjs scripts/pricing.test.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run format:check"
   },
   "dependencies": {

@@ -4,6 +4,7 @@ import { Icon } from './Icon';
 import { Illustration } from './Illustration';
 import { media } from '../content/media';
 import glow from './CardGlow.module.css';
+import { openAssistant } from '../lib/openAssistant';
 export function ArticlesPreview() {
   return (
     <section
@@ -21,6 +22,15 @@ export function ArticlesPreview() {
         <Link className={styles.articleLink} to="/articles/">
           Перейти к статьям <Icon name="arrow-up-right" />
         </Link>
+        <p>
+          <button
+            className={styles.articleLink}
+            type="button"
+            onClick={openAssistant}
+          >
+            Получить консультацию <Icon name="message" />
+          </button>
+        </p>
       </div>
       <Illustration image={media.articles} showCaption={false} />
     </section>

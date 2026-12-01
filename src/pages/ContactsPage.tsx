@@ -1,7 +1,8 @@
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ContactForm } from '../components/ContactForm';
+import { ContactForm, contactFormTitle } from '../components/ContactForm';
 import { MessengerLinks } from '../components/MessengerLinks';
 import { contacts } from '../config/contacts';
+import { company } from '../config/company';
 import { pageMeta } from '../lib/seo';
 import styles from './InnerPage.module.css';
 const lead =
@@ -41,10 +42,27 @@ export default function ContactsPage() {
           ))}
         </section>
         <section className={styles.card} aria-labelledby="request-title">
-          <h2 id="request-title">Свяжитесь с нами</h2>
-          <ContactForm />
+          <h2 id="request-title">{contactFormTitle}</h2>
+          <ContactForm labelledBy="request-title" />
         </section>
       </div>
+      <section className={styles.related} aria-labelledby="legal-info">
+        <h2 id="legal-info">Юридическая информация</h2>
+        <p>
+          {company.brandRu} — {company.brandDescriptor}.
+        </p>
+        <p>
+          {company.legalStatus} {company.fullName}.
+        </p>
+        <p>УНП: {company.taxId}.</p>
+        <p>Территория обслуживания: {company.serviceArea}.</p>
+        {company.registeredAddress && (
+          <p>Юридический адрес: {company.registeredAddress}</p>
+        )}
+        {company.registrationDetails && (
+          <p>Государственная регистрация: {company.registrationDetails}</p>
+        )}
+      </section>
     </main>
   );
 }

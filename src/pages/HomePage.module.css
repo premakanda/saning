@@ -21,7 +21,6 @@
   font-size: 0.8rem;
   color: var(--color-muted);
 }
-.principles,
 .steps {
   display: grid;
   gap: 2rem;
@@ -29,19 +28,13 @@
   list-style: none;
   margin: 2.5rem 0 0;
 }
-.principles li,
 .steps li {
   min-width: 0;
   padding: 1.5rem;
 }
-.principles li > span {
-  color: var(--color-accent);
-}
-.principles h3,
 .steps h3 {
   margin-block: 1rem 0.75rem;
 }
-.principles p,
 .steps p {
   margin: 0;
   color: var(--color-muted);
@@ -116,6 +109,15 @@
 .articleLink {
   margin-top: 1.5rem;
 }
+button.articleLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
 .articleBand h2 {
   max-width: 40rem;
 }
@@ -159,9 +161,6 @@
   .detail {
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
-  }
-  .principles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));

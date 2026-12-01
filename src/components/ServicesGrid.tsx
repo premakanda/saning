@@ -3,6 +3,8 @@ import { services } from '../content/services';
 import { Icon } from './Icon';
 import styles from './ServicesGrid.module.css';
 import glow from './CardGlow.module.css';
+import { openContactModal } from '../lib/openContactModal';
+import layout from './SiteLayout.module.css';
 
 export function ServicesGrid() {
   return (
@@ -32,6 +34,13 @@ export function ServicesGrid() {
                 <Icon name="arrow-up-right" />
               </span>
             </Link>
+            <button
+              className={layout.primary}
+              type="button"
+              onClick={openContactModal}
+            >
+              Оставить заявку
+            </button>
           </li>
         ))}
       </ul>
