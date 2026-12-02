@@ -1,0 +1,33 @@
+.dialog {
+  width: min(calc(100% - 2rem), 28rem);
+  margin: auto;
+  text-align: center;
+}
+.close {
+  margin-left: auto;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: var(--color-hover);
+  color: var(--color-accent);
+}
+.dialog h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+}
+.dialog p {
+  margin: 1rem 0 1.5rem;
+  color: var(--color-muted);
+}
+.dialog > button {
+  width: 100%;
+}
+:global(html:has(#contact-success-modal[open])),
+:global(body:has(#contact-success-modal[open])) {
+  overflow: hidden;
+}

@@ -5,6 +5,12 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # Synthetic public values used only for the local, noindex CI build.
+      VITE_COMPANY_FULL_NAME: CI Example
+      VITE_COMPANY_TAX_ID: '000000000'
+      VITE_COMPANY_PHONE: '+375290000000'
+      VITE_COMPANY_EMAIL: ci@example.invalid
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

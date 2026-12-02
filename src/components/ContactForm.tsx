@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Link } from 'react-router';
 import { crmApiUrl, submitCrmLead } from '../lib/submitCrmLead';
 import type { CrmLead } from '../lib/submitCrmLead';
 import { validatePhone } from '../lib/validatePhone';
-import { Link } from 'react-router';
-import { Icon } from './Icon';
+import { showContactSuccess } from '../lib/openContactModal';
 import styles from './ContactForm.module.css';
 import { chatApiUrl, confirmChatLead } from '../lib/chatAdapter';
 import type { ChatDraft } from '../lib/chatAdapter';
@@ -133,6 +133,7 @@ export function ContactForm({
       pending.current.delete(body);
       form.reset();
       setSubmission({ status: 'success' });
+      showContactSuccess(form);
       if (chatDraft)
         window.dispatchEvent(new Event('aquaprema-chat-confirmed'));
     } catch (error) {
@@ -168,55 +169,65 @@ export function ContactForm({
     >
       {labelledBy === undefined && <h3 id={titleId}>{contactFormTitle}</h3>}
       <p className={styles.intro} id={`${id}-intro`}>
-        Расскажите, что необходимо сделать, и мы свяжемся с вами для уточнения
-        деталей
+        Расскажите, что необходимо сделать, и мы свяжемся с вами для
+        уточнения&nbsp;деталей.
       </p>
-      <label htmlFor={`${id}-name`}>Ваше имя</label>
-      <input
-        id={`${id}-name`}
-        name="name"
-        autoComplete="given-name"
-        placeholder="Как к вам обращаться?"
-        maxLength={120}
-        required
-        readOnly={loading}
-      />
-      <label htmlFor={`${id}-phone`}>Номер телефона</label>
-      <div className={styles.phoneField}>
-        <span id={`${id}-phone-prefix`}>+375</span>
+      <div className={styles.contactFields}>
+        <label className={styles.srOnly} htmlFor={`${id}-name`}>
+          Ваше имя
+        </label>
         <input
-          id={`${id}-phone`}
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel-national"
-          aria-describedby={`${id}-phone-prefix`}
+          id={`${id}-name`}
+          name="name"
+          autoComplete="given-name"
+          placeholder="Как к вам обращаться?"
+          maxLength={120}
           required
-          maxLength={40}
           readOnly={loading}
-          placeholder="(XX) XXX-XX-XX"
-          pattern="\([0-9]{2}\) [0-9]{3}-[0-9]{2}-[0-9]{2}"
-          onInput={(event) => applyPhoneMask(event.currentTarget)}
-          onKeyDown={(event) => {
-            const input = event.currentTarget;
-            const start = input.selectionStart;
-            if (start === null || start !== input.selectionEnd) return;
-            let position = start;
-            if (event.key === 'Backspace') {
-              while (position > 0 && /\D/.test(input.value[position - 1] ?? ''))
-                position -= 1;
-            } else if (event.key === 'Delete') {
-              while (
-                position < input.value.length &&
-                /\D/.test(input.value[position] ?? '')
-              )
-                position += 1;
-            }
-            if (position !== start) input.setSelectionRange(position, position);
-          }}
         />
+        <label className={styles.srOnly} htmlFor={`${id}-phone`}>
+          Номер телефона
+        </label>
+        <div className={styles.phoneField}>
+          <span id={`${id}-phone-prefix`}>+375</span>
+          <input
+            id={`${id}-phone`}
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel-national"
+            aria-describedby={`${id}-phone-prefix`}
+            required
+            maxLength={40}
+            readOnly={loading}
+            placeholder="(XX) XXX-XX-XX"
+            pattern="\([0-9]{2}\) [0-9]{3}-[0-9]{2}-[0-9]{2}"
+            onInput={(event) => applyPhoneMask(event.currentTarget)}
+            onKeyDown={(event) => {
+              const input = event.currentTarget;
+              const start = input.selectionStart;
+              if (start === null || start !== input.selectionEnd) return;
+              let position = start;
+              if (event.key === 'Backspace') {
+                while (
+                  position > 0 &&
+                  /\D/.test(input.value[position - 1] ?? '')
+                )
+                  position -= 1;
+              } else if (event.key === 'Delete') {
+                while (
+                  position < input.value.length &&
+                  /\D/.test(input.value[position] ?? '')
+                )
+                  position += 1;
+              }
+              if (position !== start)
+                input.setSelectionRange(position, position);
+            }}
+          />
+        </div>
       </div>
-      <label htmlFor={`${id}-comment`}>
+      <label className={styles.srOnly} htmlFor={`${id}-comment`}>
         Какие работы необходимо выполнить?
       </label>
       <textarea
@@ -227,64 +238,21 @@ export function ContactForm({
         defaultValue={chatDraft?.description ?? ''}
         required
         readOnly={loading}
-        aria-describedby={`${id}-comment-hint`}
-        placeholder="Например: заменить радиатор, установить бойлер или сделать разводку труб"
+        placeholder="Какие работы необходимо выполнить?"
       />
-      <p className={styles.hint} id={`${id}-comment-hint`}>
-        Достаточно нескольких слов. Детали уточним при разговоре
-      </p>
-      <p className={styles.hint} id={`${id}-notice`}>
-        {apiAvailable
-          ? 'Имя, номер телефона и описание работ из заявки передаются в CRM «АкваПрема», чтобы связаться с вами и обсудить работы. '
-          : 'Отправка заявок через сайт пока недоступна. Для обращения используйте телефон или почту в контактах. '}
-        <Link
-          to="/privacy/"
-          onClick={(event) => event.currentTarget.closest('dialog')?.close()}
-        >
-          Обработка персональных данных
-        </Link>
-        .{' '}
-        <Link
-          to="/cookies/"
-          onClick={(event) => event.currentTarget.closest('dialog')?.close()}
-        >
-          Cookie и настройки браузера
-        </Link>
-        .
-      </p>
       <button
         className={styles.button}
         type="submit"
         disabled={!ready || !apiAvailable || loading}
       >
-        {loading ? 'Отправляем…' : 'Отправить заявку'}
+        {loading ? 'Отправляем…' : 'Отправить'}
       </button>
+      <p className={styles.hint} id={`${id}-notice`}>
+        Нажимая на кнопку «Отправить», вы соглашаетесь с{' '}
+        <Link to="/privacy/">политикой конфиденциальности</Link> и даёте
+        согласие на обработку персональных данных.
+      </p>
       <p role="status">{loading && 'Заявка отправляется.'}</p>
-      {submission.status === 'success' && (
-        <div className={styles.success}>
-          <span className={styles.successIcon}>
-            <Icon name="telegram" large />
-          </span>
-          <div role="status">
-            <strong>Заявка отправлена</strong>
-            <p>
-              Спасибо! Ваша заявка принята. Мы свяжемся с вами для уточнения
-              деталей
-            </p>
-          </div>
-          <button
-            className={styles.successClose}
-            type="button"
-            aria-label="Закрыть подтверждение отправки"
-            onClick={(event) => {
-              setSubmission({ status: 'idle' });
-              event.currentTarget.closest('dialog')?.close();
-            }}
-          >
-            <Icon name="close" />
-          </button>
-        </div>
-      )}
       {submission.status === 'error' && (
         <p role="alert" className={styles.notice}>
           {submission.message}

@@ -4,7 +4,8 @@ import { Icon } from './Icon';
 import { Illustration } from './Illustration';
 import { media } from '../content/media';
 import glow from './CardGlow.module.css';
-import { openAssistant } from '../lib/openAssistant';
+import { openContactModal } from '../lib/openContactModal';
+import layout from './SiteLayout.module.css';
 export function ArticlesPreview() {
   return (
     <section
@@ -19,18 +20,18 @@ export function ArticlesPreview() {
           обратить внимание при выборе оборудования и подготовке к монтажу.
           Больше полезной информации — в разделе статей.
         </p>
-        <Link className={styles.articleLink} to="/articles/">
-          Перейти к статьям <Icon name="arrow-up-right" />
-        </Link>
-        <p>
+        <div className={styles.articleActions}>
+          <Link className={styles.articleLink} to="/articles/">
+            Перейти к статьям <Icon name="arrow-up-right" />
+          </Link>
           <button
-            className={styles.articleLink}
+            className={layout.primary}
             type="button"
-            onClick={openAssistant}
+            onClick={openContactModal}
           >
-            Получить консультацию <Icon name="message" />
+            Оставить заявку <Icon name="arrow-up-right" />
           </button>
-        </p>
+        </div>
       </div>
       <Illustration image={media.articles} showCaption={false} />
     </section>

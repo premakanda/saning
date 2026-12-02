@@ -17,16 +17,22 @@
   line-height: 1.15;
 }
 .name {
-  color: var(--color-text);
+  color: #168fd0;
   font-size: 1.4rem;
   font-weight: 800;
   letter-spacing: -0.035em;
 }
 .name > span {
-  color: #168fd0;
+  color: #fff;
 }
-:global([data-theme='light']) .name {
-  color: #123955;
+.compact .name {
+  font-size: 1.2rem;
+}
+:global([data-theme='light']) .name > span {
+  margin-inline-start: 0.1em;
+  padding-inline: 0.15em;
+  border-radius: 0.15em;
+  background: #123955;
 }
 .descriptor {
   margin-top: 0.25rem;
@@ -34,11 +40,8 @@
   font-weight: 500;
   color: var(--color-muted);
 }
-.compact .wordmark {
-  display: none;
-}
-@media (min-width: 64rem) {
-  .compact .wordmark {
-    display: inline-grid;
+@media (min-width: 40rem) {
+  .compact .name {
+    font-size: 1.4rem;
   }
 }

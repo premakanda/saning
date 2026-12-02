@@ -10,6 +10,7 @@ import {
 import '../styles/global.css';
 import { SiteLayout } from '../components/SiteLayout';
 import { VirtualAssistant } from '../components/VirtualAssistant';
+import { ContactSuccessModal } from '../components/ContactSuccessModal';
 import styles from './RootLayout.module.css';
 import { themeBootstrap } from '../lib/themeBootstrap';
 import manropeFont from '../assets/fonts/manrope.ttf?url';
@@ -54,6 +55,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </a>
         {isDesignPreview ? children : <SiteLayout>{children}</SiteLayout>}
         <VirtualAssistant />
+        <ContactSuccessModal />
         <ScrollRestoration />
         <Scripts />
       </body>

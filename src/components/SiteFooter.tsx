@@ -12,7 +12,7 @@ export function SiteFooter() {
         <div>
           <Link
             to="/"
-            aria-label={`${contacts.brand} — главная`}
+            aria-label="АкваПрема — главная"
             className={styles.brand}
           >
             <Brand />
@@ -38,20 +38,18 @@ export function SiteFooter() {
             </a>
             <a href={contacts.email.href}>{contacts.email.label}</a>
           </address>
-          <MessengerLinks includeInstagram compact />
+          <MessengerLinks
+            includeInstagram
+            className={styles.footerMessengers}
+          />
         </div>
       </div>
       <div className={styles.legal}>
         <span>
-          © 2026 {contacts.brand}. {company.legalForm} {company.fullName}. УНП{' '}
+          © 2026 АкваПрема. {company.legalForm} {company.fullName}. УНП{' '}
           {company.taxId}
         </span>
-        <Link to="/privacy/">Персональные данные</Link>
-        <Link to="/cookies/">Cookie и хранение данных</Link>
-        {(import.meta.env.DEV ||
-          import.meta.env.VITE_LOCAL_PROTOTYPE === 'true') && (
-          <span>Локальный просмотр · отправка заявок не подключена</span>
-        )}
+        <Link to="/privacy/">Политика конфиденциальности</Link>
       </div>
     </footer>
   );

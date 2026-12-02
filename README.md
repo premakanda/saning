@@ -3,6 +3,26 @@
 React + TypeScript strict + Vite + React Router prerender + CSS Modules.
 Утверждённый источник: `docs/AQUALINEPROFI_SITE_STRUCTURE.md`; общие правила — `AGENTS.md`.
 
+## Подготовка production
+
+В окружении Cloudflare Pages задайте подтверждённый HTTPS `SITE_URL` и
+публичные реквизиты `VITE_COMPANY_*` из `.env.example`. Команда сборки —
+`npm run build`, каталог результата — `dist/client`, ветка — `main`.
+Без `SITE_URL` production-сборка завершается ошибкой.
+
+`VITE_CRM_API_URL` и `VITE_CRM_CHAT_API_URL` должны быть реальными HTTPS-адресами
+доставки. Production-сборка отклоняет локальные HTTP-адреса. Пустые значения
+оставляют отправку отключённой. Локальные настройки `.env.local` в Git не входят.
+
+Политика `/privacy/` остаётся проектом для согласования. До приёма реальных
+данных заполните адрес оператора, основания обработки, получателей и сроки
+хранения. Подробности — `docs/AQUAPREMA_IMPLEMENTATION.md`.
+Предложенные цены публикуются только после индивидуального утверждения.
+
+`npm run check` проверяет качество кода. GitHub Actions использует вымышленные
+реквизиты только для локальной noindex-сборки. Production-сборка создаёт HTML
+публичных страниц, sitemap и robots, а preview получает noindex.
+
 ## Локальный просмотр
 
 Node.js 22.13+ (ветка 22) или 24+, npm. В PowerShell используйте `npm.cmd`,

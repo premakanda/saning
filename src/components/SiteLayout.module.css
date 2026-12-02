@@ -58,12 +58,11 @@
   backdrop-filter: blur(10px);
 }
 .header {
-  flex-wrap: wrap;
   position: relative;
   z-index: 5;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
-  justify-content: space-between;
   gap: 0.25rem;
   width: min(100% - 1.5rem, var(--width-content));
   margin-inline: auto;
@@ -76,34 +75,24 @@
   text-decoration: none;
 }
 .header > .brand {
-  min-width: 1.75rem;
-  justify-content: center;
+  justify-self: start;
 }
 .actions {
-  flex-wrap: wrap;
-  display: grid;
-  grid-template-columns: 1fr 1fr auto auto;
-  align-items: center;
-  justify-content: end;
-  gap: clamp(0.1rem, 0.5vw, 0.35rem);
-  flex: 1;
-  min-width: 0;
+  display: contents;
 }
 .actions > .headerCta {
-  grid-column: 1 / 3;
+  grid-column: 2 / 4;
   grid-row: 1;
 }
 .actions > .phone {
-  grid-column: 1 / 3;
+  grid-column: 1;
   grid-row: 2;
-}
-.actions > .desktopMessengers {
-  grid-column: 3 / 5;
-  grid-row: 2;
+  justify-self: start;
 }
 .actions > .mobileMenu {
-  grid-column: 4;
-  grid-row: 1;
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
 }
 .phone {
   display: inline-flex;
@@ -122,9 +111,6 @@
 .headerPhoneNumber {
   display: inline;
 }
-.desktopMessengers {
-  display: flex;
-}
 .headerCta {
   border: 1px solid transparent;
   border-radius: 2rem;
@@ -133,33 +119,10 @@
   font: inherit;
   font-size: 0.75rem;
   font-weight: 750;
+  white-space: nowrap;
   cursor: pointer;
 }
-.headerTelegram {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  min-height: 2.75rem;
-  color: var(--color-text);
-}
-.headerTelegram:hover {
-  color: var(--color-accent);
-}
-.headerTelegram > span,
 .phone > span[aria-hidden] {
-  width: 1rem;
-  height: 1rem;
-}
-.desktopMessengers > div {
-  flex-wrap: nowrap;
-  gap: 0;
-}
-.desktopMessengers > div > span {
-  width: 1.5rem;
-  height: 2rem;
-  border: 0;
-}
-.desktopMessengers > div > span > span {
   width: 1rem;
   height: 1rem;
 }
@@ -203,8 +166,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 2rem;
-  min-height: 2rem;
+  width: 2.75rem;
+  min-height: 2.75rem;
   cursor: pointer;
   list-style: none;
   border-radius: 50%;
@@ -267,6 +230,9 @@
   align-items: center;
   min-height: 2.75rem;
 }
+.footerMessengers > a {
+  justify-content: center;
+}
 .footer ul {
   list-style: none;
   padding: 0;
@@ -294,10 +260,21 @@
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
   font-size: 0.72rem;
+  align-items: center;
+}
+.legal > a {
+  margin-inline-start: auto;
 }
 @media (min-width: 40rem) {
   .header {
+    display: flex;
+    justify-content: space-between;
     width: min(100% - 2 * var(--space-page), var(--width-content));
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
   }
   .homeBackdrop img {
     object-position: 60% center;
@@ -312,7 +289,6 @@
 }
 @media (min-width: 64rem) {
   .header {
-    flex-wrap: nowrap;
     min-height: 5.5rem;
   }
   .homeBackdrop img {
@@ -333,32 +309,10 @@
   .desktopNav a:hover {
     color: var(--color-accent);
   }
-  .header > .brand {
-    min-width: 2.75rem;
-    justify-content: start;
-  }
   .actions > button {
     min-width: 2.75rem;
     min-height: 2.75rem;
     padding: 0.6rem;
-  }
-  .desktopMessengers > div {
-    gap: 0.5rem;
-  }
-  .desktopMessengers > div > span {
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--color-border);
-  }
-  .desktopMessengers > div > span > span {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  .actions {
-    flex-wrap: nowrap;
-    display: flex;
-    flex: initial;
-    gap: 0.45rem;
   }
   .phone {
     width: auto;
@@ -372,13 +326,5 @@
   }
   .mobileMenu {
     display: none;
-  }
-}
-@media (min-width: 75rem) {
-  .desktopMessengers {
-    display: flex;
-  }
-  .actions {
-    gap: 0.45rem;
   }
 }

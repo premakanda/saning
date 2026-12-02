@@ -13,7 +13,6 @@ import {
   openChatContactModal,
   openContactModal,
 } from '../lib/openContactModal';
-import { Link } from 'react-router';
 import { Icon } from './Icon';
 import mark from '../assets/brand/aquatechpro-mark-48.webp';
 import markLarge from '../assets/brand/aquatechpro-mark-96.webp';
@@ -22,7 +21,7 @@ import styles from './VirtualAssistant.module.css';
 const greeting: ChatMessage = {
   id: 'greeting',
   role: 'assistant',
-  text: 'Здравствуйте! Помогу разобраться в наших услугах, отвечу на ваши вопросы и помогу оформить заявку. Чем могу вам помочь?',
+  text: 'Здравствуйте! Как к вам обращаться?',
 };
 
 export function VirtualAssistant() {
@@ -288,30 +287,43 @@ export function VirtualAssistant() {
           <button
             className={styles.request}
             type="button"
-            disabled={
-              loading || !ready || pending || expired || messages.length < 2
-            }
+            disabled={loading}
             onClick={() => {
-              void prepareLead();
-            }}
-          >
-            Заявка из чата
-          </button>
-          <button
-            className={styles.request}
-            type="button"
-            onClick={() => {
-              setOpen(false);
-              openContactModal();
+              if (ready && !pending && !expired && messages.length > 1) {
+                void prepareLead();
+              } else {
+                setOpen(false);
+                openContactModal();
+              }
             }}
           >
             Оставить заявку
           </button>
+          <button
+            className={styles.request}
+            type="button"
+            disabled={loading || (!ready && !error)}
+            onClick={() => {
+              if (busy.current) return;
+              try {
+                resetChatSession();
+                setMessages([greeting]);
+                setDraft('');
+                setPending(false);
+                setError('');
+                setExpired(false);
+                setReady(false);
+                setRevision((value) => value + 1);
+              } catch {
+                setError(
+                  'Не удалось очистить чат. Проверьте настройки браузера.',
+                );
+              }
+            }}
+          >
+            Очистить чат
+          </button>
         </div>
-        <p className={styles.privacy}>
-          Переписка сохраняется.{' '}
-          <Link to="/privacy/">О персональных данных</Link>
-        </p>
       </section>
     </aside>
   );

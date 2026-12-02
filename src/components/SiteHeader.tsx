@@ -11,11 +11,7 @@ export function SiteHeader() {
   return (
     <div className={styles.headerShell}>
       <header className={styles.header}>
-        <Link
-          className={styles.brand}
-          to="/"
-          aria-label={`${contacts.brand} — главная`}
-        >
+        <Link className={styles.brand} to="/" aria-label="АкваПрема — главная">
           <Brand compact />
         </Link>
         <nav className={styles.desktopNav} aria-label="Основная навигация">
@@ -46,22 +42,6 @@ export function SiteHeader() {
               {contacts.phone.label}
             </span>
           </a>
-          <div className={styles.desktopMessengers}>
-            <a
-              className={styles.headerTelegram}
-              href={contacts.telegram}
-              aria-label="Написать в Telegram"
-            >
-              <Icon name="telegram" />
-            </a>
-            <a
-              className={styles.headerTelegram}
-              href={contacts.viber}
-              aria-label="Написать в Viber"
-            >
-              <Icon name="viber" />
-            </a>
-          </div>
           <ThemeToggle compact />
           <MobileMenu />
         </div>

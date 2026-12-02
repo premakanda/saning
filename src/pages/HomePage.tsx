@@ -2,16 +2,17 @@
 import styles from './HomePage.module.css';
 import glow from '../components/CardGlow.module.css';
 import { ServicesGrid } from '../components/ServicesGrid';
-import { AboutCompany } from '../components/AboutCompany';
 import { Hero } from '../components/Hero';
 import { ProcessSteps } from '../components/ProcessSteps';
 import { ArticlesPreview } from '../components/ArticlesPreview';
-import { ContactActions } from '../components/ContactActions';
+import { ContactForm, contactFormTitle } from '../components/ContactForm';
 import { Illustration } from '../components/Illustration';
 import { Icon } from '../components/Icon';
 import { contacts } from '../config/contacts';
 import { media } from '../content/media';
 import { pageMeta } from '../lib/seo';
+import { openContactModal } from '../lib/openContactModal';
+import layout from '../components/SiteLayout.module.css';
 export function meta() {
   return pageMeta(
     'Монтаж отопления, водоснабжения и канализации в Минске',
@@ -26,7 +27,6 @@ export default function HomePage() {
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <Hero />
       <ServicesGrid />
-      <AboutCompany />
       <section
         className={`${styles.section} ${styles.detail} ${styles.articleBand} ${glow.card} ${glow.alwaysLit}`}
         aria-labelledby="detail-title"
@@ -40,9 +40,13 @@ export default function HomePage() {
             клапаны, правильная организация контуров и доступность узлов для
             обслуживания.
           </p>
-          <Link className={styles.detailLink} to="/services/">
-            Перейти к услугам <Icon name="arrow-up-right" />
-          </Link>
+          <button
+            className={`${layout.primary} ${styles.detailCta}`}
+            type="button"
+            onClick={openContactModal}
+          >
+            Оставить заявку <Icon name="arrow-up-right" />
+          </button>
         </div>
       </section>
       <ProcessSteps />
@@ -81,12 +85,8 @@ export default function HomePage() {
         aria-labelledby="home-contact-title"
       >
         <div className={styles.formPanel}>
-          <h2 id="home-contact-title">Давайте обсудим вашу задачу</h2>
-          <p>
-            Выберите удобный способ связи. Уточним детали и предложим подходящее
-            решение
-          </p>
-          <ContactActions />
+          <h2 id="home-contact-title">{contactFormTitle}</h2>
+          <ContactForm labelledBy="home-contact-title" />
         </div>
       </section>
     </main>

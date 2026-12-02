@@ -3,15 +3,17 @@ import { contacts } from '../config/contacts';
 
 export function MessengerLinks({
   includeInstagram = false,
+  className = '',
 }: {
   includeInstagram?: boolean;
   compact?: boolean;
+  className?: string | undefined;
 }) {
   const channels = includeInstagram
     ? ['Telegram', 'Viber', 'WhatsApp', 'Instagram']
     : ['Telegram', 'Viber', 'WhatsApp'];
   return (
-    <div className={styles.group} aria-label="Мессенджеры">
+    <div className={`${styles.group} ${className}`} aria-label="Мессенджеры">
       {channels.map((name) =>
         name === 'Telegram' || name === 'Viber' ? (
           <a

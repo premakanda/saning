@@ -1,5 +1,4 @@
-﻿import styles from './Brand.module.css';
-import { contacts } from '../config/contacts';
+import styles from './Brand.module.css';
 import { company } from '../config/company';
 import mark from '../assets/brand/aquatechpro-mark-48.webp';
 import markLarge from '../assets/brand/aquatechpro-mark-96.webp';
@@ -9,7 +8,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
     <span
       className={`${styles.brand} ${compact ? styles.compact : ''}`}
       role="img"
-      aria-label={contacts.brand}
+      aria-label="АкваПрема"
     >
       <img
         className={styles.mark}

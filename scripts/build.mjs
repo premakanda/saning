@@ -22,6 +22,23 @@ if (
     'SITE_URL must be a real HTTPS origin without path, credentials, query or hash.',
   );
 }
+const publicEnv = loadEnv('production', process.cwd(), 'VITE_');
+for (const key of ['VITE_CRM_API_URL', 'VITE_CRM_CHAT_API_URL']) {
+  const value = process.env[key] ?? publicEnv[key];
+  if (!value?.trim()) continue;
+  const endpoint = new URL(value);
+  if (
+    endpoint.protocol !== 'https:' ||
+    endpoint.username ||
+    endpoint.password ||
+    endpoint.hostname === 'localhost' ||
+    endpoint.hostname.endsWith('.localhost') ||
+    endpoint.hostname === '127.0.0.1' ||
+    endpoint.hostname === '[::1]'
+  ) {
+    throw new Error(`${key} must be a public HTTPS URL for production.`);
+  }
+}
 const result = spawnSync(
   process.execPath,
   ['node_modules/@react-router/dev/bin.js', 'build'],

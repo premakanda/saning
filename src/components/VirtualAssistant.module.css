@@ -242,18 +242,24 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem;
   border: 0;
-  border-radius: 0.65rem;
-  background: var(--chat-blue);
-  color: var(--chat-on-blue);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
   cursor: pointer;
 }
+.composer button:enabled:hover {
+  color: var(--chat-blue);
+}
 .composer button > span {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.35rem;
+  height: 1.35rem;
 }
 .composer button:disabled,
 .request:disabled {
@@ -264,7 +270,7 @@
   display: flex;
   flex: none;
   gap: 0.5rem;
-  padding: 0 0.85rem;
+  padding: 0 0.85rem 0.5rem;
 }
 .request {
   flex: 1;
@@ -284,19 +290,6 @@
 }
 .request:enabled:hover {
   background: var(--color-hover);
-}
-.privacy {
-  flex: none;
-  margin: 0;
-  padding: 0.45rem 0.75rem 0.7rem;
-  text-align: center;
-  color: var(--color-muted);
-  font-size: 0.65rem;
-  line-height: 1.5;
-}
-.privacy a {
-  color: inherit;
-  text-underline-offset: 2px;
 }
 .srOnly {
   position: absolute;
